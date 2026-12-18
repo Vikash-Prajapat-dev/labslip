@@ -1,0 +1,44 @@
+name: labslip
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: labslip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: labslip
+    ports:
+      # This PC only, for `npm run dev`. The LAN cannot reach the database.
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labslip -d labslip"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      # The very first start creates the database, which is slow on some PCs.
+      start_period: 90s
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://labslip:${POSTGRES_PASSWORD}@db:5432/labslip
+    ports:
+      - "3004:3004"
+    healthcheck:
+      test:
+        ["CMD", "node", "-e", "fetch('http://localhost:3004/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+volumes:
+  db-data:

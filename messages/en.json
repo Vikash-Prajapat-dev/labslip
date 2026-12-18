@@ -1,0 +1,8 @@
+{
+  "home": {
+    "title": "LabSlip",
+    "tagline": "Right sample. Right patient. Right report.",
+    "status": "Phase 1 is running: database, seed data and health check. Screens come in the next phases.",
+    "health": "Check system health"
+  }
+}
