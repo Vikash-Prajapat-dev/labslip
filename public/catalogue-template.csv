@@ -1,0 +1,6 @@
+code,name,department,sample_type,unit,decimals,method,price_rupees,sex,age_from,age_below,low,high,critical_low,critical_high,text
+HB,Haemoglobin,HAEMATOLOGY,EDTA_BLOOD,g/dL,1,,120,ANY,0d,30d,13.5,22,9,24,
+HB,,,,,,,,ANY,30d,18y,11,15,7,20,
+HB,,,,,,,,M,18y,,13,17,7,20,
+HB,,,,,,,,F,18y,,12,15,7,20,
+UPRO,Urine protein,URINE,URINE,,0,,50,ANY,,,,,,,Negative

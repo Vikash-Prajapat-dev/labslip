@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 
@@ -9,7 +10,7 @@ export default async function HomePage() {
       <p className="text-lg">{t("tagline")}</p>
       <p className="text-muted-foreground">{t("status")}</p>
       <Button asChild className="self-start">
-        <a href="/api/health">{t("health")}</a>
+        <Link href="/login">{t("login")}</Link>
       </Button>
     </main>
   );

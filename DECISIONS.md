@@ -36,3 +36,25 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 - The database port is open to this PC only (127.0.0.1).
 - The app applies database migrations when it starts.
 - The `backup` container arrives with backups in Phase 5.
+
+## Phase 2
+
+### Login and roles
+- Sessions last 12 hours. The user is re-read from the database on every request, so a role change, deactivation or password reset applies at once (`session_version` column).
+- Five wrong passwords lock that phone number for 15 minutes. This also lets someone on the LAN lock a colleague out for that long. The counter is in memory and clears on restart.
+- Passwords are 8 to 72 characters. Only an admin creates users and resets passwords; there is no self sign-up.
+- Users are deactivated, never deleted. An admin cannot deactivate or demote their own account.
+- API changes from another website's page are refused (Origin check, plus SameSite cookies).
+- The app is usually on plain http on the LAN, so passwords cross the LAN unencrypted. HTTPS needs a certificate on the lab PC and is not set up.
+
+### Catalogue
+- "Age from" is included and "below age" is not, so `18y` can end one band and start the next. An empty "below age" means no upper limit.
+- Two ranges of one test may not cover the same sex and age. `ANY` counts as both sexes.
+- Saving a test's ranges replaces them all. Old results keep their own copy.
+- Tests are switched off, not deleted. Panels can be edited but not deleted.
+- CSV import: one row per range, all or nothing, checked before saving. Columns missing from the file leave existing values as they are. A test with no range data in the file keeps its ranges; an empty cell in a column that is present clears that value.
+- The report header and signature screen comes with reports (Phase 5).
+- Catalogue and user changes are written to the audit log from Phase 5.
+
+### Screens
+- Validation messages from the server are in English; screen labels are in English and Hindi. Phase 6 reviews the Hindi.

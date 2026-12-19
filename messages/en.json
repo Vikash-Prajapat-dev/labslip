@@ -2,7 +2,111 @@
   "home": {
     "title": "LabSlip",
     "tagline": "Right sample. Right patient. Right report.",
-    "status": "Phase 1 is running: database, seed data and health check. Screens come in the next phases.",
-    "health": "Check system health"
+    "status": "Phase 2: login, roles and the test catalogue are ready.",
+    "login": "Log in"
+  },
+  "login": {
+    "title": "Log in to LabSlip",
+    "phone": "Phone number",
+    "password": "Password",
+    "submit": "Log in",
+    "wrong": "Wrong phone number or password.",
+    "locked": "Too many wrong attempts. Try again in 15 minutes."
+  },
+  "nav": {
+    "catalogue": "Test catalogue",
+    "panels": "Panels",
+    "users": "Users",
+    "logout": "Log out"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "DESK": "Front desk",
+    "COLLECTOR": "Phlebotomist",
+    "TECH": "Technician",
+    "VERIFIER": "Pathologist"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}",
+    "note": "Orders, collection and result screens arrive in the next phases."
+  },
+  "common": {
+    "save": "Save",
+    "saved": "Saved",
+    "search": "Search",
+    "edit": "Edit",
+    "active": "Active",
+    "inactive": "inactive"
+  },
+  "catalogue": {
+    "add": "Add test",
+    "import": "Import CSV",
+    "search": "Search by name or code",
+    "allDepartments": "All departments",
+    "count": "{count} tests"
+  },
+  "test": {
+    "code": "Code",
+    "name": "Name",
+    "department": "Department",
+    "sampleType": "Sample type",
+    "unit": "Unit",
+    "decimals": "Decimal places",
+    "method": "Method",
+    "price": "Price (₹)",
+    "ranges": "Reference ranges",
+    "range": "Range",
+    "addRange": "Add range",
+    "removeRange": "Remove range",
+    "ageHelp": "Ages are written as 30d, 6m or 18y. A range starts at the first age and ends just below the second. Leave the second empty for no upper limit.",
+    "sex": "Sex",
+    "from": "From age",
+    "below": "Below age",
+    "text": "Expected text",
+    "low": "Low",
+    "high": "High",
+    "criticalLow": "Critical low",
+    "criticalHigh": "Critical high",
+    "notNumber": "Limits must be numbers."
+  },
+  "sex": {
+    "ANY": "Any",
+    "M": "Male",
+    "F": "Female"
+  },
+  "departments": {
+    "HAEMATOLOGY": "Haematology",
+    "BIOCHEMISTRY": "Biochemistry",
+    "SEROLOGY": "Serology",
+    "MICROBIOLOGY": "Microbiology",
+    "URINE": "Urine"
+  },
+  "sampleTypes": {
+    "EDTA_BLOOD": "EDTA blood",
+    "SERUM": "Serum",
+    "FLUORIDE_PLASMA": "Fluoride plasma",
+    "CITRATE_PLASMA": "Citrate plasma",
+    "URINE": "Urine",
+    "SWAB": "Swab"
+  },
+  "panels": {
+    "add": "Add panel",
+    "name": "Panel name"
+  },
+  "users": {
+    "add": "Add user",
+    "name": "Name",
+    "role": "Role",
+    "newPassword": "New password (leave empty to keep)"
+  },
+  "import": {
+    "title": "Import tests from CSV",
+    "help": "One row per reference range; rows with the same code belong to one test. Nothing is saved until you confirm. A test that already exists is updated, and its ranges are replaced if the file gives any.",
+    "template": "Download a sample file",
+    "choose": "Choose a CSV file",
+    "tooBig": "The file is larger than 1 MB.",
+    "preview": "The file is fine: {created} new tests, {updated} to update.",
+    "done": "Saved: {created} added, {updated} updated.",
+    "confirm": "Import these tests"
   }
 }

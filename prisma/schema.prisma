@@ -97,6 +97,8 @@ model User {
   role         Role
   signatureUrl String? @map("signature_url")
   active       Boolean @default(true)
+  /// Raised on password reset to end existing sessions.
+  sessionVersion Int   @default(0) @map("session_version")
 
   ordersCreated    Order[]    @relation("OrderCreatedBy")
   samplesCollected Sample[]   @relation("SampleCollectedBy")
