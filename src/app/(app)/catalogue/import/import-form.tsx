@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ErrorText } from "@/components/ui/form";
+import { inScreenLanguage } from "@/i18n/errors";
 import { send } from "@/lib/send";
 
 type Summary = { created: number; updated: number; errors: string[]; saved: boolean };
@@ -46,7 +47,7 @@ export function ImportForm() {
       {summary && summary.errors.length > 0 && (
         <ul role="alert" className="list-disc pl-5 text-sm text-destructive">
           {summary.errors.slice(0, 50).map((message, i) => (
-            <li key={i}>{message}</li>
+            <li key={i}>{inScreenLanguage(message)}</li>
           ))}
         </ul>
       )}

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { inScreenLanguage } from "@/i18n/errors";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ErrorText, Field, Input, Select } from "@/components/ui/form";
@@ -40,7 +41,7 @@ export function OrderForm({ tests, panels }: { tests: TestOption[]; panels: { id
     setChoice("");
     const response = await fetch(`/api/patients?phone=${encodeURIComponent(phone)}`);
     const json = await response.json();
-    if (!response.ok) return setError(json.error.message);
+    if (!response.ok) return setError(inScreenLanguage(json.error.message));
     setFound(json.patients);
     if (json.patients.length === 0) setChoice("new");
   }

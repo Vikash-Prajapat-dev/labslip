@@ -44,7 +44,7 @@ export default async function AuditPage({
         <table className="w-full text-left text-sm">
           <thead className="bg-muted">
             <tr>
-              {[t("audit.time"), t("audit.who"), t("audit.action"), t("audit.record"), t("audit.address")].map((h) => (
+              {[t("audit.time"), t("audit.who"), t("audit.actionColumn"), t("audit.record"), t("audit.address")].map((h) => (
                 <th key={h} className="px-3 py-2 font-medium">
                   {h}
                 </th>

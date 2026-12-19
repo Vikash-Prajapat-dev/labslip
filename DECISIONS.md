@@ -134,3 +134,26 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 - It runs at 2 am, or soon after start-up if the last backup is over a day old.
 - Backups made before an anonymisation still hold the details for up to 14 days.
 - Backups sit on the same PC as the database. **The lab must copy them elsewhere** to survive a disk failure.
+
+## Phase 6
+
+### Landing page
+- `/` is the landing page on every install; staff use "Log in" (or open `/login`).
+- The repository address comes from `REPO_URL`. Until it is set, the links show `OWNER/labslip`.
+- "Contact placeholder" is "open an issue on GitHub". No email address.
+- The install steps link to `ADMIN_GUIDE.md`, which Phase 7 writes.
+- Inter and Noto Sans Devanagari are bundled, so no font is fetched from the internet.
+
+### Demo mode (`DEMO_MODE=true`)
+- One-tap logins for the five roles, using `SEED_PASSWORD`. No login lockout, since the password is public.
+- Adding or editing users and editing the report header (and its pictures) are refused.
+- The nightly reset (Vercel Cron, 2 am India time, needs `CRON_SECRET`) deletes everything and seeds again. It switches off the "never delete" triggers inside that one transaction.
+- It runs only on a database that was empty when first seeded with `DEMO_MODE=true`, so turning demo mode on for a real lab cannot wipe it. It would still open one-tap logins: **never do that**.
+
+### Hindi
+- The API answers in English; screens translate the messages they show.
+- Test names, units, tube labels and audit action names stay in English.
+
+### PWA
+- Installable only over https or on the lab PC itself (`localhost`): browsers do not allow it on a plain `http://` LAN address.
+- Nothing is stored offline except a "server cannot be reached" page.

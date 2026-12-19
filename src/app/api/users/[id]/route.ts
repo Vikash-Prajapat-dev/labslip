@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { HttpError, readBody, route } from "@/lib/api";
+import { HttpError, readBody, refuseInDemo, route } from "@/lib/api";
 import { auditNow } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { ADMIN_ONLY } from "@/lib/roles";
@@ -8,6 +8,7 @@ import { userSelect } from "@/lib/users";
 
 // Users are deactivated, never deleted: their names stay on results and the audit log.
 export const PATCH = route(ADMIN_ONLY, async ({ request, params, user }) => {
+  refuseInDemo();
   const { password, ...data } = await readBody(request, userUpdateSchema);
   // This also means there is always at least one working admin.
   if (params.id === user.id && (data.active === false || (data.role && data.role !== "ADMIN"))) {

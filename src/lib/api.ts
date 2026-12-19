@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
 import { apiError } from "./api-error";
+import { isDemo } from "./demo";
 import { hasRole, type RoleName } from "./roles";
 import { getCurrentUser, type CurrentUser } from "./session";
 
@@ -56,6 +57,14 @@ export function route(allowed: readonly RoleName[], handler: Handler, status = 2
       return apiError(500, "server_error", "Something went wrong");
     }
   };
+}
+
+/**
+ * Anyone can be admin on the demo, so changes that would lock out other visitors or put
+ * their pictures on a public site are refused.
+ */
+export function refuseInDemo(): void {
+  if (isDemo()) throw new HttpError(403, "demo", "This is switched off in the demo");
 }
 
 /** Reads and validates a JSON body. */

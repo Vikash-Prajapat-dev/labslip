@@ -34,7 +34,9 @@
     "rejected": "Rejected samples",
     "rejectedLog": "Rejected sample log",
     "collectedBy": "Collected by",
-    "empty": "Nothing in these dates."
+    "empty": "Nothing in these dates.",
+    "minutes": "{m} min",
+    "hours": "{h} h {m} min"
   },
   "audit": {
     "action": "Action starts with",
@@ -43,7 +45,8 @@
     "record": "Record",
     "address": "Address",
     "system": "System or public",
-    "help": "Latest 300 entries. Entries cannot be changed or deleted."
+    "help": "Latest 300 entries. Entries cannot be changed or deleted.",
+    "actionColumn": "Action"
   },
   "settings": {
     "name": "Laboratory name",
@@ -105,19 +108,15 @@
     "notFound": "No order matches {code}.",
     "recent": "Latest orders with results"
   },
-  "home": {
-    "title": "LabSlip",
-    "tagline": "Right sample. Right patient. Right report.",
-    "status": "Phase 5: printed reports, statistics, audit log and backups are ready.",
-    "login": "Log in"
-  },
   "login": {
     "title": "Log in to LabSlip",
     "phone": "Phone number",
     "password": "Password",
     "submit": "Log in",
     "wrong": "Wrong phone number or password.",
-    "locked": "Too many wrong attempts. Try again in 15 minutes."
+    "locked": "Too many wrong attempts. Try again in 15 minutes.",
+    "demo": "Try the demo as",
+    "about": "About LabSlip"
   },
   "nav": {
     "catalogue": "Test catalogue",
@@ -287,5 +286,75 @@
     "reason": "Rejection reason",
     "reject": "Reject",
     "recollect": "Collect again"
+  },
+  "landing": {
+    "login": "Log in",
+    "title": "Right sample. Right patient. Right report.",
+    "sub": "Free lab order and report tracker for small hospitals and collection centres.",
+    "demo": "Try the live demo",
+    "install": "Install free",
+    "exampleLabel": "An example tube label with a barcode",
+    "exampleReport": "An example report with a high result flagged",
+    "invented": "Invented example",
+    "test": "Test",
+    "result": "Result",
+    "range": "Range",
+    "high": "High",
+    "problemTitle": "The problem",
+    "problem": "A one-year audit of 67,438 routine blood samples in a large Indian laboratory found errors in 954 of them, a 1.4% error rate.",
+    "labelling": "Labelling and ordering",
+    "wrongPatient": "patients wrongly identified",
+    "handwriting": "requisitions with unreadable handwriting",
+    "transcription": "Transcription",
+    "copied": "errors in copying results into reports",
+    "limit": "One large laboratory, 2008 to 2009; small labs may differ.",
+    "source": "Source: Goswami et al. 2010, summarised by Westgard QC",
+    "howTitle": "How it works",
+    "step1": "Order and label",
+    "step1Text": "Type the order once. Print a barcode label for each tube.",
+    "step2": "Collect and scan",
+    "step2Text": "Scan the label to mark a sample collected, received or rejected.",
+    "step3": "Enter and verify",
+    "step3Text": "Abnormal values are flagged. The pathologist verifies.",
+    "step4": "Print",
+    "step4Text": "A report prints only when every test in it is verified.",
+    "featuresTitle": "Features",
+    "f1": "Barcode labels",
+    "f1Text": "Code 128 labels for label printers or A4 sticker sheets.",
+    "f2": "Reference-range flags",
+    "f2Text": "Low, High and Critical by age and sex.",
+    "f3": "Delta checks",
+    "f3Text": "A sharp change from the patient's last result is pointed out.",
+    "f4": "Versioned corrections",
+    "f4Text": "A correction adds a new version with its reason. The old one is kept.",
+    "f5": "Rejected-sample log",
+    "f5Text": "Why each sample was rejected, with turnaround time reports.",
+    "f6": "Hindi and English",
+    "f6Text": "Screens and reports in either language.",
+    "whomTitle": "Who it is for",
+    "whom1": "Small hospital labs",
+    "whom2": "Collection centres",
+    "whom3": "Polyclinics",
+    "privacyTitle": "Your lab data stays on your computer.",
+    "privacyText": "LabSlip runs on your own PC and works without internet. Each role sees only what it needs, backups are encrypted, and old patient names and phone numbers are anonymised.",
+    "installTitle": "Install",
+    "installNeeds": "You need Git and Docker on one PC with 2 GB of RAM.",
+    "installNote": "Before the third command, open .env and replace every change-me. The guide shows how to create the first login.",
+    "guide": "Read the admin guide",
+    "faqTitle": "Questions",
+    "q1": "Is it free?",
+    "a1": "Yes. It is open source under the MIT licence. You pay only for your own PC, printer and labels.",
+    "q2": "Does it connect to analysers?",
+    "a2": "Not yet. Technicians type results on a worklist.",
+    "q3": "Is it NABL ready?",
+    "a3": "It is not certified. It keeps result versions and an audit log, which help, but accreditation covers your lab's whole quality system.",
+    "q4": "What label printer do I need?",
+    "a4": "Labels print from the browser. Use a label printer with 50 × 25 mm rolls, or A4 sticker sheets on an ordinary printer.",
+    "code": "Source code on GitHub",
+    "licence": "MIT licence",
+    "contact": "Questions or ideas? Open an issue on GitHub."
+  },
+  "demo": {
+    "banner": "Demo with sample data, do not enter real patient details"
   }
 }

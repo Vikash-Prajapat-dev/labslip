@@ -4,6 +4,7 @@ import { CredentialsSignin } from "next-auth";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { signIn, signOut } from "@/lib/auth";
+import { DEMO_LOGINS, isDemo } from "@/lib/demo";
 
 export async function login(_previous: string | null, form: FormData): Promise<string | null> {
   try {
@@ -16,6 +17,14 @@ export async function login(_previous: string | null, form: FormData): Promise<s
     if (error instanceof CredentialsSignin) return error.code === "rate_limited" ? "locked" : "wrong";
     throw error;
   }
+  redirect("/dashboard");
+}
+
+/** One tap into the demo as a given role. Does nothing on a real lab's install. */
+export async function demoLogin(form: FormData) {
+  const user = DEMO_LOGINS.find((u) => u.role === form.get("role"));
+  if (!isDemo() || !user) redirect("/login");
+  await signIn("credentials", { phone: user.phone, password: process.env.SEED_PASSWORD ?? "", redirect: false });
   redirect("/dashboard");
 }
 

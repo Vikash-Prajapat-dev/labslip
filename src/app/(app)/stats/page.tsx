@@ -6,10 +6,6 @@ import { requirePageUser } from "@/lib/session";
 import { rejectedSamples, turnaround, workload } from "@/lib/stats";
 import { dayRange } from "@/lib/summaries";
 
-/** 95 -> "1 h 35 min" */
-const duration = (minutes: number) =>
-  minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
-
 function Table({ head, rows, empty }: { head: string[]; rows: React.ReactNode[][]; empty: string }) {
   if (rows.length === 0) return <p className="text-sm text-muted-foreground">{empty}</p>;
   return (
@@ -46,6 +42,11 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   const range = dayRange(query.from, query.to);
   const [tat, days, rejected] = await Promise.all([turnaround(range), workload(range), rejectedSamples(range)]);
   const t = await getTranslations();
+  /** 95 -> "1 h 35 min" */
+  const duration = (minutes: number) =>
+    minutes < 60
+      ? t("stats.minutes", { m: minutes })
+      : t("stats.hours", { h: Math.floor(minutes / 60), m: minutes % 60 });
   const format = await getFormatter();
   const empty = t("stats.empty");
 

@@ -3,6 +3,7 @@ import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { auditNow } from "./audit";
 import { db } from "./db";
+import { isDemo } from "./demo";
 import { createLimiter } from "./rate-limit";
 import { normalisePhone } from "./schemas";
 
@@ -31,7 +32,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => {
         async authorize(credentials) {
           const phone = normalisePhone(String(credentials.phone ?? ""));
           const password = String(credentials.password ?? "");
-          if (loginLimiter.blocked(phone)) throw new RateLimited();
+          // The demo password is public, so a lockout would only let one visitor shut out the rest.
+          if (!isDemo() && loginLimiter.blocked(phone)) throw new RateLimited();
 
           const user = await db.user.findUnique({ where: { phone } });
           const matches = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);

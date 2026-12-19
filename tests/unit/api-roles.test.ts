@@ -87,7 +87,8 @@ const MATRIX: [path: string, method: string, allowed: RoleName[]][] = [
   ["patients/[id]/anonymise", "POST", ADMIN],
 ];
 /** Public on purpose. */
-const PUBLIC = ["auth/[...nextauth]", "health", "verify/[code]"];
+// The demo reset is not public: it has a secret instead of a user (tests/unit/demo.test.ts).
+const PUBLIC = ["auth/[...nextauth]", "health", "verify/[code]", "demo/reset"];
 
 async function call(path: string, method: string, headers: Record<string, string> = {}) {
   const handler = (await load(path))[method];

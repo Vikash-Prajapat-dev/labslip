@@ -1,3 +1,5 @@
+import { inScreenLanguage } from "@/i18n/errors";
+
 /** Calls one of our API routes from the browser; returns the data or a message to show. */
 export async function send<T = unknown>(
   url: string,
@@ -11,8 +13,8 @@ export async function send<T = unknown>(
       body: JSON.stringify(body),
     });
     const json = await response.json();
-    return response.ok ? { data: json as T } : { error: json.error?.message ?? response.statusText };
+    return response.ok ? { data: json as T } : { error: inScreenLanguage(json.error?.message ?? response.statusText) };
   } catch {
-    return { error: "The server could not be reached" };
+    return { error: inScreenLanguage("The server could not be reached") };
   }
 }

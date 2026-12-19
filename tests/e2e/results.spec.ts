@@ -72,7 +72,11 @@ test("enter, verify, correct to version 2, and compare with the last visit", asy
   await page.getByRole("button", { name: "Find" }).click();
   const haemoglobin = page.getByRole("listitem", { name: "Haemoglobin" });
   await expect(haemoglobin.getByRole("button", { name: /Verify/ })).toHaveCount(0);
-  await haemoglobin.getByRole("button", { name: "Correct" }).click();
+  // Straight after a page load the button can be on screen a moment before it works.
+  await expect(async () => {
+    await haemoglobin.getByRole("button", { name: "Correct" }).click({ timeout: 2000 });
+    await expect(haemoglobin.getByLabel("Result: Haemoglobin")).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 60_000 });
   await haemoglobin.getByLabel("Result: Haemoglobin").fill("14");
   await haemoglobin.getByLabel("Why is it being corrected?").fill("Typing mistake");
   await haemoglobin.getByRole("button", { name: "Save" }).click();
