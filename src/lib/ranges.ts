@@ -53,6 +53,22 @@ export function formatUpperAge(ageMaxDays: number): string {
   return ageMaxDays >= MAX_AGE_DAYS ? "" : formatAge(ageMaxDays + 1);
 }
 
+/** Age today, in days, from the age given when it was recorded. */
+export function ageInDays(
+  patient: { ageYears: number; ageMonths: number | null; ageRecordedAt: Date },
+  now = new Date(),
+): number {
+  const elapsed = Math.max(0, Math.floor((now.getTime() - patient.ageRecordedAt.getTime()) / 86_400_000));
+  return patient.ageYears * DAYS_PER_YEAR + (patient.ageMonths ?? 0) * DAYS_PER_MONTH + elapsed;
+}
+
+/** Short form for labels and lists: "34y", or "7m" for a baby. */
+export function shortAge(days: number): string {
+  if (days >= 2 * DAYS_PER_YEAR) return `${Math.floor(days / DAYS_PER_YEAR)}y`;
+  if (days >= DAYS_PER_MONTH) return `${Math.floor(days / DAYS_PER_MONTH)}m`;
+  return `${days}d`;
+}
+
 /** Every problem with a test's set of ranges, as sentences. Empty means valid. */
 export function rangeProblems(ranges: RangeInput[]): string[] {
   const problems: string[] = [];

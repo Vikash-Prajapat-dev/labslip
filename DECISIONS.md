@@ -58,3 +58,23 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 
 ### Screens
 - Validation messages from the server are in English; screen labels are in English and Hindi. Phase 6 reviews the Hindi.
+
+## Phase 3
+
+### Numbers and barcodes
+- The accession day is the Indian date. A counter table hands out numbers inside the order's transaction; a number is never reused.
+- A tube's barcode holds digits only: the accession digits plus a two-digit tube number (`261213004201`). It prints wider bars than `LS-261213-0042-1` would, so it scans better on a 50 x 25 mm label. The label shows the accession number as text.
+- One tube per sample type per order.
+
+### Sample steps
+- Collect, receive and reject are for COLLECTOR and TECH only, as in the spec. ADMIN cannot do them.
+- A sample can be rejected from ORDERED, COLLECTED, RECEIVED or IN_PROCESS, not after results are entered.
+- **Added: "Collect again".** After a rejection the same tests move to a new tube with a new barcode. The rejected tube stays for the rejected-sample log.
+- An order shows REJECTED while any test waits for recollection, otherwise the status of its slowest test.
+
+### Patients and orders
+- Patient search is by the full 10-digit phone number only.
+- A new patient needs a ticked consent box; this is written to the audit log.
+- Age is worked out from the age given and the date it was recorded. The desk can enter a new age for a returning patient.
+- Orders cannot be edited or cancelled yet.
+- The collection receipt shows a total only when every test has a price.

@@ -206,6 +206,14 @@ model Order {
   @@map("order")
 }
 
+/// The last accession number used on each lab day. Only ever goes up.
+model AccessionCounter {
+  day  String @id
+  last Int
+
+  @@map("accession_counter")
+}
+
 model Sample {
   id            String        @id @default(cuid())
   orderId       String        @map("order_id")

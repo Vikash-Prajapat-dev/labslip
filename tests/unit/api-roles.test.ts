@@ -36,6 +36,9 @@ const ROUTES: Record<string, () => Promise<unknown>> = {
   "panels/[id]": () => import("@/app/api/panels/[id]/route"),
   "users": () => import("@/app/api/users/route"),
   "users/[id]": () => import("@/app/api/users/[id]/route"),
+  patients: () => import("@/app/api/patients/route"),
+  orders: () => import("@/app/api/orders/route"),
+  "samples/[barcode]/[action]": () => import("@/app/api/samples/[barcode]/[action]/route"),
 };
 const load = (path: string) => ROUTES[path]() as Promise<Record<string, Handler>>;
 
@@ -54,6 +57,9 @@ const MATRIX: [path: string, method: string, allowed: RoleName[]][] = [
   ["users", "GET", ADMIN],
   ["users", "POST", ADMIN],
   ["users/[id]", "PATCH", ADMIN],
+  ["patients", "GET", ["DESK", "ADMIN"]],
+  ["orders", "POST", ["DESK", "ADMIN"]],
+  ["samples/[barcode]/[action]", "POST", ["COLLECTOR", "TECH"]],
 ];
 /** Public on purpose. */
 const PUBLIC = ["auth/[...nextauth]", "health"];
@@ -65,7 +71,7 @@ async function call(path: string, method: string, headers: Record<string, string
     headers,
     body: method === "GET" ? undefined : "{}",
   });
-  return handler(request, { params: Promise.resolve({ id: "x" }) });
+  return handler(request, { params: Promise.resolve({ id: "x", barcode: "x", action: "reject" }) });
 }
 
 beforeEach(() => {

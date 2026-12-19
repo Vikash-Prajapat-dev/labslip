@@ -2,6 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { PrismaClient, type RejectReason, type Role, type Status } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { barcodeFor, nextAccession } from "../src/lib/accession";
 import { PANELS, TESTS } from "./seed-data/catalogue";
 
 const db = new PrismaClient();
@@ -68,18 +69,6 @@ async function seedCatalogue() {
   }
 }
 
-/** yymmdd in Indian time, the lab's day. */
-function labDay(date: Date): string {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata",
-    year: "2-digit",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  const get = (type: string) => parts.find((p) => p.type === type)!.value;
-  return `${get("year")}${get("month")}${get("day")}`;
-}
-
 // Orders stop before result entry: results are added once flagging exists (Phase 4).
 async function seedOrders() {
   if ((await db.order.count()) > 0) return;
@@ -87,15 +76,9 @@ async function seedOrders() {
   const desk = await db.user.findUniqueOrThrow({ where: { phone: "9000000002" } });
   const collector = await db.user.findUniqueOrThrow({ where: { phone: "9000000003" } });
   const panels = await db.panel.findMany({ include: { tests: { include: { test: true } } } });
-  const perDay = new Map<string, number>();
 
   for (let i = 0; i < SAMPLE_ORDER_COUNT; i++) {
     const createdAt = new Date(Date.now() - (SAMPLE_ORDER_COUNT - i) * 3 * 60 * 60 * 1000);
-    const day = labDay(createdAt);
-    const seq = (perDay.get(day) ?? 0) + 1;
-    perDay.set(day, seq);
-    const accessionNo = `LS-${day}-${String(seq).padStart(4, "0")}`;
-
     const status = SAMPLE_STATUSES[i % SAMPLE_STATUSES.length];
     const panelName = SAMPLE_PANELS[i % SAMPLE_PANELS.length];
     const tests = panels.find((p) => p.name === panelName)!.tests.map((t) => t.test);
@@ -103,6 +86,7 @@ async function seedOrders() {
     const received = status === "RECEIVED" || status === "IN_PROCESS" || status === "REJECTED";
 
     await db.$transaction(async (tx) => {
+      const accessionNo = await nextAccession(tx, createdAt);
       const patient = await tx.patient.create({
         data: {
           name: `${FIRST_NAMES[i % FIRST_NAMES.length]} ${LAST_NAMES[i % LAST_NAMES.length]}`,
@@ -131,7 +115,7 @@ async function seedOrders() {
         const sample = await tx.sample.create({
           data: {
             orderId: order.id,
-            barcode: `${accessionNo}-${index + 1}`,
+            barcode: barcodeFor(accessionNo, index + 1),
             sampleType,
             status,
             collectedAt: collected ? new Date(createdAt.getTime() + 10 * 60 * 1000) : null,

@@ -2,7 +2,7 @@
   "home": {
     "title": "LabSlip",
     "tagline": "Right sample. Right patient. Right report.",
-    "status": "Phase 2: login, roles and the test catalogue are ready.",
+    "status": "Phase 3: patients, orders, sample collection and barcode labels are ready.",
     "login": "Log in"
   },
   "login": {
@@ -17,7 +17,9 @@
     "catalogue": "Test catalogue",
     "panels": "Panels",
     "users": "Users",
-    "logout": "Log out"
+    "logout": "Log out",
+    "orders": "Orders",
+    "collection": "Collection"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -28,7 +30,7 @@
   },
   "dashboard": {
     "welcome": "Welcome, {name}",
-    "note": "Orders, collection and result screens arrive in the next phases."
+    "note": "Result entry and verification arrive in the next phase."
   },
   "common": {
     "save": "Save",
@@ -36,7 +38,8 @@
     "search": "Search",
     "edit": "Edit",
     "active": "Active",
-    "inactive": "inactive"
+    "inactive": "inactive",
+    "print": "Print"
   },
   "catalogue": {
     "add": "Add test",
@@ -72,7 +75,8 @@
   "sex": {
     "ANY": "Any",
     "M": "Male",
-    "F": "Female"
+    "F": "Female",
+    "O": "Other"
   },
   "departments": {
     "HAEMATOLOGY": "Haematology",
@@ -108,5 +112,67 @@
     "preview": "The file is fine: {created} new tests, {updated} to update.",
     "done": "Saved: {created} added, {updated} updated.",
     "confirm": "Import these tests"
+  },
+  "status": {
+    "ORDERED": "Ordered",
+    "COLLECTED": "Collected",
+    "RECEIVED": "Received",
+    "IN_PROCESS": "In process",
+    "RESULTED": "Resulted",
+    "VERIFIED": "Verified",
+    "DELIVERED": "Delivered",
+    "REJECTED": "Rejected"
+  },
+  "priority": {
+    "ROUTINE": "Routine",
+    "URGENT": "Urgent"
+  },
+  "rejectReasons": {
+    "HAEMOLYSED": "Haemolysed",
+    "INSUFFICIENT": "Insufficient",
+    "WRONG_TUBE": "Wrong tube",
+    "UNLABELLED": "Unlabelled",
+    "CLOTTED": "Clotted"
+  },
+  "orders": {
+    "new": "New order",
+    "latest": "The latest 100 orders.",
+    "accession": "Accession no.",
+    "patient": "Patient",
+    "status": "Status",
+    "priority": "Priority",
+    "created": "Ordered at",
+    "patientPhone": "Patient's phone number",
+    "newPatient": "New patient",
+    "name": "Patient name",
+    "ageYears": "Age (years)",
+    "ageMonths": "and months",
+    "correctAgeYears": "New age in years, only if changed",
+    "address": "Address (optional)",
+    "consent": "The patient has been told that their name, phone, age, sex and test results will be stored by this laboratory to prepare their report, and agrees.",
+    "tests": "Tests",
+    "doctor": "Referring doctor (optional)",
+    "place": "Place order",
+    "labels": "Sample labels",
+    "receipt": "Collection receipt",
+    "total": "Total",
+    "replaced": "Collected again on a new tube"
+  },
+  "labels": {
+    "roll": "50 × 25 mm label printer",
+    "a4": "A4 sheet",
+    "help": "In the print window, set scale to 100% and turn headers and footers off."
+  },
+  "collection": {
+    "scan": "Scan a barcode or type an accession number",
+    "scanned": "Scanned",
+    "notFound": "No sample matches {code}.",
+    "pending": "Waiting ({count})",
+    "label": "Print label",
+    "collect": "Mark collected",
+    "receive": "Mark received in lab",
+    "reason": "Rejection reason",
+    "reject": "Reject",
+    "recollect": "Collect again"
   }
 }

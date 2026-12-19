@@ -6,6 +6,13 @@ export type RoleName = (typeof ROLES)[number];
 export const ANY_ROLE: readonly RoleName[] = ROLES;
 export const ADMIN_ONLY: readonly RoleName[] = ["ADMIN"];
 
+/** Registers patients and takes orders. */
+export const FRONT_DESK: readonly RoleName[] = ["DESK", "ADMIN"];
+/** Collects, receives and rejects samples (SPEC.md section 7). */
+export const SAMPLE_HANDLERS: readonly RoleName[] = ["COLLECTOR", "TECH"];
+/** May print tube labels, including the new one after a recollection. */
+export const LABEL_PRINTERS: readonly RoleName[] = ["DESK", "ADMIN", "COLLECTOR", "TECH"];
+
 export function hasRole(role: RoleName, allowed: readonly RoleName[]): boolean {
   return allowed.includes(role);
 }

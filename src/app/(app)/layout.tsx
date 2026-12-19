@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { logout } from "@/app/actions";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Button } from "@/components/ui/button";
+import { FRONT_DESK, hasRole, SAMPLE_HANDLERS } from "@/lib/roles";
 import { requirePageUser } from "@/lib/session";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -10,12 +11,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const t = await getTranslations();
   return (
     <>
-      <header className="border-b">
+      <header className="border-b print:hidden">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm">
           <Link href="/dashboard" className="text-lg font-bold text-primary">
             LabSlip
           </Link>
-          <nav className="flex gap-4 font-medium">
+          <nav className="flex flex-wrap gap-4 font-medium">
+            {hasRole(user.role, FRONT_DESK) && <Link href="/orders">{t("nav.orders")}</Link>}
+            {hasRole(user.role, SAMPLE_HANDLERS) && <Link href="/collection">{t("nav.collection")}</Link>}
             <Link href="/catalogue">{t("nav.catalogue")}</Link>
             <Link href="/catalogue/panels">{t("nav.panels")}</Link>
             {user.role === "ADMIN" && <Link href="/admin/users">{t("nav.users")}</Link>}
@@ -31,7 +34,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </form>
         </div>
       </header>
-      <main className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6">{children}</main>
+      <main className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6 print:block print:max-w-none print:p-0">{children}</main>
     </>
   );
 }

@@ -120,3 +120,46 @@ export const userUpdateSchema = z
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to change");
+
+const ageFields = {
+  ageYears: z.number().int().min(0).max(120),
+  ageMonths: z.number().int().min(0).max(11).nullable().default(null),
+};
+
+export const orderSchema = z
+  .object({
+    /** A returning patient, or `patient` for a new one. */
+    patientId: z.string().min(1).optional(),
+    age: z.object(ageFields).optional(),
+    patient: z
+      .object({
+        name: z.string().trim().min(1, "Patient name is required").max(120),
+        phone,
+        ...ageFields,
+        sex: z.enum(["M", "F", "O"]),
+        address: z
+          .string()
+          .trim()
+          .max(300)
+          .nullable()
+          .default(null)
+          .transform((v) => v || null),
+        consent: z.literal(true, "The patient's consent is needed"),
+      })
+      .optional(),
+    testIds: z.array(z.string().min(1)).max(100).default([]),
+    panelIds: z.array(z.string().min(1)).max(30).default([]),
+    referringDoctor: z
+      .string()
+      .trim()
+      .max(120)
+      .nullable()
+      .default(null)
+      .transform((v) => v || null),
+    priority: z.enum(["ROUTINE", "URGENT"]).default("ROUTINE"),
+  })
+  .refine((v) => Boolean(v.patientId) !== Boolean(v.patient), "Pick one patient, or enter a new one")
+  .refine((v) => v.testIds.length + v.panelIds.length > 0, "Pick at least one test or panel");
+
+export const REJECT_REASONS = ["HAEMOLYSED", "INSUFFICIENT", "WRONG_TUBE", "UNLABELLED", "CLOTTED"] as const;
+export const rejectSchema = z.object({ reason: z.enum(REJECT_REASONS, "Choose a reason") });

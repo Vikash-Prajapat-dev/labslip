@@ -3,5 +3,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  test: { include: ["tests/unit/**/*.test.ts"] },
+  // The first test to import a route compiles it, which is slow on a cold start.
+  test: { include: ["tests/unit/**/*.test.ts"], testTimeout: 30_000 },
 });
