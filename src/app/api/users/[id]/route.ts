@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { HttpError, readBody, route } from "@/lib/api";
+import { auditNow } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { ADMIN_ONLY } from "@/lib/roles";
 import { userUpdateSchema } from "@/lib/schemas";
@@ -20,6 +21,14 @@ export const PATCH = route(ADMIN_ONLY, async ({ request, params, user }) => {
       ...(password && { passwordHash: await bcrypt.hash(password, 12), sessionVersion: { increment: 1 } }),
     },
     select: userSelect,
+  });
+  // Which fields changed, never their values.
+  await auditNow({
+    actorUserId: user.id,
+    action: "user.update",
+    entity: "User",
+    entityId: updated.id,
+    meta: { changed: [...Object.keys(data), ...(password ? ["password"] : [])] },
   });
   return { user: updated };
 });

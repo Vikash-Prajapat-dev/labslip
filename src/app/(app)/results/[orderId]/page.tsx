@@ -1,10 +1,12 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { NoPrint } from "@/components/no-print";
 import { CorrectResult, ResultForm, VerifyButton } from "@/components/result-controls";
 import { Previous, VersionLine } from "@/components/result-summary";
 import { shortAge } from "@/lib/ranges";
 import { orderResults } from "@/lib/results";
-import { hasRole, RESULT_ENTRY, VERIFIERS } from "@/lib/roles";
+import { hasRole, REPORT_READERS, RESULT_ENTRY, VERIFIERS } from "@/lib/roles";
 import { requirePageUser } from "@/lib/session";
 
 export default async function OrderResultsPage({ params }: { params: Promise<{ orderId: string }> }) {
@@ -15,7 +17,13 @@ export default async function OrderResultsPage({ params }: { params: Promise<{ o
 
   return (
     <>
+      <NoPrint />
       <h1 className="font-mono text-2xl font-bold">{order.accessionNo}</h1>
+      {hasRole(user.role, REPORT_READERS) && (
+        <Link href={`/reports/${order.accessionNo}`} className="self-start text-primary underline">
+          {t("report.open")}
+        </Link>
+      )}
       <p>
         {order.patientName} · {shortAge(order.ageDays)} · {t(`sex.${order.sex}`)}
         {order.priority === "URGENT" && <span className="ml-2 text-destructive">{t("priority.URGENT")}</span>}

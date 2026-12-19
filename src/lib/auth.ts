@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import { auditNow } from "./audit";
 import { db } from "./db";
 import { createLimiter } from "./rate-limit";
 import { normalisePhone } from "./schemas";
@@ -36,9 +37,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => {
           const matches = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
           if (!user || !user.active || !matches) {
             loginLimiter.fail(phone);
+            // Only for a real account: what strangers type is not stored.
+            if (user) await auditNow({ actorUserId: null, action: "login.failed", entity: "User", entityId: user.id });
             return null;
           }
           loginLimiter.reset(phone);
+          await auditNow({ actorUserId: user.id, action: "login", entity: "User", entityId: user.id });
           return { id: user.id, name: user.name, sessionVersion: user.sessionVersion };
         },
       }),

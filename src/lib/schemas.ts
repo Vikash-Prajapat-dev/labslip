@@ -110,8 +110,27 @@ export const userCreateSchema = z.object({
   password,
 });
 
+/** A small picture kept in the database, so backups include it. SVG is refused: it can carry script. */
+const picture = z
+  .string()
+  .max(300_000, "The picture must be under 200 KB")
+  .regex(/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/, "Choose a PNG or JPEG picture")
+  .nullable();
+
+export const labSchema = z.object({
+  name: z.string().trim().min(1, "Lab name is required").max(120),
+  address: z.string().trim().max(300),
+  registrationNo: z.string().trim().max(60),
+  reportFooter: z.string().trim().max(500),
+  logoUrl: picture.optional(),
+});
+
+/** Irreversible, so the caller has to say so. */
+export const confirmSchema = z.object({ confirm: z.literal(true, "Confirmation is needed") });
+
 export const userUpdateSchema = z
   .object({
+    signatureUrl: picture,
     name: z.string().trim().min(1).max(120),
     phone,
     role: z.enum(ROLES),

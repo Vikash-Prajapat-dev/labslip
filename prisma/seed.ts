@@ -203,6 +203,7 @@ async function seedOrders() {
             collectedById: collected ? collector.id : null,
             receivedAt: received ? new Date(createdAt.getTime() + 30 * 60 * 1000) : null,
             rejectReason: status === "REJECTED" ? REJECT_REASONS[i % REJECT_REASONS.length] : null,
+            rejectedAt: status === "REJECTED" ? new Date(createdAt.getTime() + 40 * 60 * 1000) : null,
           },
         });
         await tx.orderTest.createMany({

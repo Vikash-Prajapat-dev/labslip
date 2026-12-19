@@ -4,11 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { findOrder } from "@/lib/orders";
 import { ageInDays, shortAge } from "@/lib/ranges";
-import { FRONT_DESK } from "@/lib/roles";
+import { FRONT_DESK, hasRole, REPORT_READERS } from "@/lib/roles";
 import { requirePageUser } from "@/lib/session";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
-  await requirePageUser(FRONT_DESK);
+  const user = await requirePageUser(FRONT_DESK);
   const order = await findOrder((await params).id);
   if (!order) notFound();
   const t = await getTranslations();
@@ -31,6 +31,11 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         <Button asChild variant="outline">
           <Link href={`/orders/${order.id}/receipt`}>{t("orders.receipt")}</Link>
         </Button>
+        {hasRole(user.role, REPORT_READERS) && (
+          <Button asChild variant="outline">
+            <Link href={`/reports/${order.accessionNo}`}>{t("report.open")}</Link>
+          </Button>
+        )}
       </div>
       {order.samples.map((sample) => (
         <section key={sample.id} className="rounded-lg border p-4 text-sm">

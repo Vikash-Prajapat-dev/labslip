@@ -105,3 +105,32 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 ### Other
 - Dates and times are shown in Indian time whatever the server's clock is set to.
 - The seed adds demo results to its own sample orders (phones starting `00000`), once.
+
+## Phase 5
+
+### Report
+- A report exists only when every test in the order is verified. There are no partial reports.
+- The desk and the pathologist open reports, as in the spec's API table. An admin cannot.
+- Opening a ready report issues a numbered version and a random code if the results changed since the last one. Old versions can be viewed, not printed.
+- "Corrected report" appears when a shown result replaced one that had already been verified; the earlier value and reason are printed.
+- The report prints in the language the screen is set to.
+- The QR code opens `APP_URL/check/<code>`, which says only "current" or "replaced" and the date. **`APP_URL` must be the lab PC's LAN address** or phones cannot open it.
+- A test renamed in the catalogue shows its new name on old reports. Values, units, ranges and flags never change.
+- "Mark delivered" sets the order to DELIVERED.
+- Logo and signatures are PNG or JPEG under 200 KB, kept in the database so backups include them.
+
+### Statistics and export
+- Turnaround runs from sample collection to first verification.
+- The results CSV has no names or phone numbers. Times in it are UTC (ISO 8601).
+
+### Audit log
+- Logins (and failed ones for real accounts), patient consent, orders, sample steps, result entry, correction and verification, report views and delivery, catalogue, user and lab changes, exports and anonymising.
+- The database refuses to change or delete entries or issued reports.
+- The address recorded can be faked by the caller, as there is no proxy in front.
+
+### Privacy and backups
+- "Delete" a patient means anonymise: name, phone and address go; age, sex and results stay. Free-text comments are not scrubbed.
+- The `backup` container does the same after `RETENTION_DAYS` with no new order (at least 30), then writes an AES-256 encrypted dump to `./backups` and keeps 14 days.
+- It runs at 2 am, or soon after start-up if the last backup is over a day old.
+- Backups made before an anonymisation still hold the details for up to 14 days.
+- Backups sit on the same PC as the database. **The lab must copy them elsewhere** to survive a disk failure.

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { NoPrint } from "@/components/no-print";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { db } from "@/lib/db";
@@ -29,6 +30,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
+      <NoPrint />
       <h1 className="text-2xl font-bold">{t("nav.results")}</h1>
       <form className="flex max-w-md gap-2">
         <Input name="q" autoFocus autoComplete="off" placeholder={t("results.search")} aria-label={t("results.search")} />

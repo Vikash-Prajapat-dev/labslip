@@ -40,5 +40,24 @@ services:
       retries: 6
       start_period: 20s
 
+  # Daily: anonymises old patient details, then writes an encrypted backup to ./backups.
+  backup:
+    build: ./backup
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: labslip
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: labslip
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:?Set BACKUP_PASSPHRASE in .env}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
+      # India time, so "02" means 2 at night.
+      TZ: IST-5:30
+    volumes:
+      - ./backups:/backups
+
 volumes:
   db-data:

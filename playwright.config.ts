@@ -5,7 +5,9 @@ export default defineConfig({
   testDir: "./tests/e2e",
   // Generous, for slow PCs: password checking alone is deliberately slow.
   expect: { timeout: 20_000 },
-  timeout: 120_000,
+  timeout: 240_000,
+  // The tests share one app and database, and each login costs about a second of processor time.
+  workers: 2,
   use: { baseURL: process.env.APP_URL ?? "http://localhost:3004", trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

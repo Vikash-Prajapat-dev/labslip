@@ -1,4 +1,76 @@
 {
+  "report": {
+    "open": "Report",
+    "print": "Print report",
+    "deliver": "Mark delivered",
+    "notReady": "This report can be printed only when every test in the order is verified.",
+    "replaced": "An earlier version, replaced since. Do not hand it out.",
+    "version": "Version {version}",
+    "corrected": "CORRECTED REPORT",
+    "earlier": "Previously reported as {value}. Reason: {reason}",
+    "ordered": "Ordered",
+    "referredBy": "Referred by",
+    "issued": "Report issued",
+    "collected": "collected",
+    "received": "received",
+    "test": "Test",
+    "reference": "Reference range",
+    "end": "— End of report —",
+    "scan": "Scan to check this report"
+  },
+  "stats": {
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "export": "Download results (CSV)",
+    "tat": "Turnaround time",
+    "tatHelp": "From sample collection to first verification, for tests verified in these dates.",
+    "count": "Tests",
+    "average": "Average",
+    "median": "Median",
+    "p90": "90% within",
+    "workload": "Daily workload",
+    "date": "Date",
+    "rejected": "Rejected samples",
+    "rejectedLog": "Rejected sample log",
+    "collectedBy": "Collected by",
+    "empty": "Nothing in these dates."
+  },
+  "audit": {
+    "action": "Action starts with",
+    "time": "Time",
+    "who": "Who",
+    "record": "Record",
+    "address": "Address",
+    "system": "System or public",
+    "help": "Latest 300 entries. Entries cannot be changed or deleted."
+  },
+  "settings": {
+    "name": "Laboratory name",
+    "address": "Address",
+    "registrationNo": "Registration number",
+    "reportFooter": "Line at the foot of the report",
+    "logo": "Logo (PNG or JPEG, under 200 KB)",
+    "signatures": "Pathologists' signatures",
+    "signatureOf": "Signature of {name}",
+    "remove": "Remove",
+    "tooBig": "The picture must be under 200 KB."
+  },
+  "patients": {
+    "help": "Give a patient a copy of their data, or remove their name, phone and address. Results stay without them.",
+    "none": "No patient has this number.",
+    "orders": "{count} orders",
+    "export": "Download their data",
+    "remove": "Delete personal details",
+    "confirm": "Delete the name, phone and address of {name}? This cannot be undone."
+  },
+  "check": {
+    "current": "This report, issued on {date}, is valid and current.",
+    "replaced": "This report, issued on {date}, has been replaced. Ask the laboratory for the latest one.",
+    "unknown": "No report has this code.",
+    "tooMany": "Too many checks. Try again in a minute.",
+    "note": "For privacy, no patient details or results are shown here."
+  },
   "flags": {
     "NORMAL": "Normal",
     "LOW": "Low",
@@ -36,7 +108,7 @@
   "home": {
     "title": "LabSlip",
     "tagline": "Right sample. Right patient. Right report.",
-    "status": "Phase 4: result entry, flags, verification and corrections are ready.",
+    "status": "Phase 5: printed reports, statistics, audit log and backups are ready.",
     "login": "Log in"
   },
   "login": {
@@ -56,7 +128,11 @@
     "collection": "Collection",
     "worklist": "Worklist",
     "verify": "Verify",
-    "results": "Results"
+    "results": "Results",
+    "stats": "Statistics",
+    "patients": "Patients",
+    "reportSettings": "Report header",
+    "audit": "Audit log"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -67,7 +143,7 @@
   },
   "dashboard": {
     "welcome": "Welcome, {name}",
-    "note": "Printed reports arrive in the next phase."
+    "note": "Choose a task from the menu."
   },
   "common": {
     "save": "Save",

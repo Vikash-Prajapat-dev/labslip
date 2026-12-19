@@ -2,6 +2,7 @@
 import type { Department, Prisma } from "@prisma/client";
 import type { z } from "zod";
 import { HttpError } from "./api";
+import { audit } from "./audit";
 import { testInclude, toTestDto } from "./catalogue";
 import { db } from "./db";
 import { delta, evaluate, isNumericTest, rangeLabel, selectRange } from "./flags";
@@ -75,14 +76,12 @@ export async function enterResult(input: z.output<typeof resultSchema>, userId: 
       await tx.orderTest.update({ where: { id: orderTest.id }, data: { status: "RESULTED" } });
       await refreshStatuses(tx, orderTest.orderId, orderTest.sampleId);
     }
-    await tx.auditLog.create({
-      data: {
-        actorUserId: userId,
-        action: current ? "result.correct" : "result.enter",
-        entity: "Result",
-        entityId: result.id,
-        meta: { version: result.version, ...(current && { reason: input.reason }) },
-      },
+    await audit(tx, {
+      actorUserId: userId,
+      action: current ? "result.correct" : "result.enter",
+      entity: "Result",
+      entityId: result.id,
+      meta: { version: result.version, ...(current && { reason: input.reason }) },
     });
     return { id: result.id, version: result.version, flag: result.flag };
   });
@@ -110,9 +109,7 @@ export async function verifyResult(id: string, userId: string) {
     await tx.result.update({ where: { id }, data: { verifiedById: userId, verifiedAt: new Date() } });
     await tx.orderTest.update({ where: { id: orderTest.id }, data: { status: "VERIFIED" } });
     await refreshStatuses(tx, orderTest.orderId, orderTest.sampleId);
-    await tx.auditLog.create({
-      data: { actorUserId: userId, action: "result.verify", entity: "Result", entityId: id },
-    });
+    await audit(tx, { actorUserId: userId, action: "result.verify", entity: "Result", entityId: id });
     return { id, status: "VERIFIED" as const };
   });
 }

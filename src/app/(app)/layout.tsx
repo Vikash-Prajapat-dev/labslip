@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { logout } from "@/app/actions";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Button } from "@/components/ui/button";
-import { BENCH, FRONT_DESK, hasRole, RESULT_ENTRY, SAMPLE_HANDLERS, VERIFIERS } from "@/lib/roles";
+import { ANALYSTS, BENCH,FRONT_DESK, hasRole, RESULT_ENTRY, SAMPLE_HANDLERS, VERIFIERS } from "@/lib/roles";
 import { requirePageUser } from "@/lib/session";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +24,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             {hasRole(user.role, RESULT_ENTRY) && <Link href="/results">{t("nav.results")}</Link>}
             <Link href="/catalogue">{t("nav.catalogue")}</Link>
             <Link href="/catalogue/panels">{t("nav.panels")}</Link>
-            {user.role === "ADMIN" && <Link href="/admin/users">{t("nav.users")}</Link>}
+            {hasRole(user.role, ANALYSTS) && <Link href="/stats">{t("nav.stats")}</Link>}
+            {user.role === "ADMIN" && (
+              <>
+                <Link href="/admin/users">{t("nav.users")}</Link>
+                <Link href="/admin/patients">{t("nav.patients")}</Link>
+                <Link href="/admin/report-settings">{t("nav.reportSettings")}</Link>
+                <Link href="/admin/audit">{t("nav.audit")}</Link>
+              </>
+            )}
           </nav>
           <span className="ml-auto text-muted-foreground">
             {user.name} · {t(`roles.${user.role}`)}

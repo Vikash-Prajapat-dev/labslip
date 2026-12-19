@@ -43,7 +43,9 @@ export function route(allowed: readonly RoleName[], handler: Handler, status = 2
       if (!user) return apiError(401, "unauthenticated", "Please log in");
       if (!hasRole(user.role, allowed)) return apiError(403, "forbidden", "Your role cannot do this");
       const params = await context.params;
-      return NextResponse.json(await handler({ request, user, params }), { status });
+      const body = await handler({ request, user, params });
+      // A handler may answer with its own response, for a file download.
+      return body instanceof Response ? body : NextResponse.json(body, { status });
     } catch (error) {
       if (error instanceof HttpError) return apiError(error.status, error.code, error.message);
       if (error instanceof Prisma.PrismaClientKnownRequestError) {

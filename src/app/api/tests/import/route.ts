@@ -1,11 +1,12 @@
 import { HttpError, readBody, route } from "@/lib/api";
+import { audit } from "@/lib/audit";
 import { parseCatalogueCsv } from "@/lib/csv-import";
 import { db } from "@/lib/db";
 import { ADMIN_ONLY } from "@/lib/roles";
 import { importSchema } from "@/lib/schemas";
 
 // With dryRun the file is only checked. Otherwise everything is saved, or nothing.
-export const POST = route(ADMIN_ONLY, async ({ request }) => {
+export const POST = route(ADMIN_ONLY, async ({ request, user }) => {
   const { csv, dryRun } = await readBody(request, importSchema);
   const { tests, errors } = parseCatalogueCsv(csv);
   if (errors.length) {
@@ -30,6 +31,13 @@ export const POST = route(ADMIN_ONLY, async ({ request }) => {
           update: { ...data, ...(ranges && { ranges: { deleteMany: {}, create: ranges } }) },
         });
       }
+      await audit(tx, {
+        actorUserId: user.id,
+        action: "catalogue.import",
+        entity: "Test",
+        entityId: "csv",
+        meta: { codes: tests.map((t) => t.code) },
+      });
     },
     { timeout: 60_000 },
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { AutoRefresh } from "@/app/(app)/collection/collection-controls";
+import { NoPrint } from "@/components/no-print";
 import { ResultForm } from "@/components/result-controls";
 import { VersionLine } from "@/components/result-summary";
 import { shortAge } from "@/lib/ranges";
@@ -21,6 +22,7 @@ export default async function WorklistPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
+      <NoPrint />
       <AutoRefresh />
       <h1 className="text-2xl font-bold">{t("nav.worklist")}</h1>
       <nav className="flex flex-wrap gap-2 text-sm">

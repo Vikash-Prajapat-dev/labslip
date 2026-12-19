@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { AutoRefresh } from "@/app/(app)/collection/collection-controls";
+import { NoPrint } from "@/components/no-print";
 import { VerifyButton } from "@/components/result-controls";
 import { Previous, VersionLine } from "@/components/result-summary";
 import { shortAge } from "@/lib/ranges";
@@ -19,6 +20,7 @@ export default async function VerifyPage() {
 
   return (
     <>
+      <NoPrint />
       <AutoRefresh />
       <h1 className="text-2xl font-bold">{t("nav.verify")}</h1>
       {orders.length === 0 && <p>{t("results.nothingToVerify")}</p>}

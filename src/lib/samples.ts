@@ -1,6 +1,7 @@
 import type { Prisma, RejectReason } from "@prisma/client";
 import { barcodeFor } from "./accession";
 import { HttpError } from "./api";
+import { audit } from "./audit";
 import { db } from "./db";
 import { canMove, orderStatus, type StatusName } from "./workflow";
 
@@ -59,21 +60,19 @@ export async function moveSample(barcode: string, action: SampleAction, userId: 
           status: target,
           ...(action === "collect" && { collectedAt: new Date(), collectedById: userId }),
           ...(action === "receive" && { receivedAt: new Date() }),
-          ...(action === "reject" && { rejectReason: reason }),
+          ...(action === "reject" && { rejectReason: reason, rejectedAt: new Date() }),
         },
       });
       await tx.orderTest.updateMany({ where: { sampleId: sample.id }, data: { status: target } });
     }
 
     await refreshOrderStatus(tx, sample.orderId);
-    await tx.auditLog.create({
-      data: {
-        actorUserId: userId,
-        action: `sample.${action}`,
-        entity: "Sample",
-        entityId: sample.id,
-        meta: reason ? { reason } : {},
-      },
+    await audit(tx, {
+      actorUserId: userId,
+      action: `sample.${action}`,
+      entity: "Sample",
+      entityId: sample.id,
+      meta: reason ? { reason } : {},
     });
     return { barcode: next, status: action === "recollect" ? "ORDERED" : target };
   });

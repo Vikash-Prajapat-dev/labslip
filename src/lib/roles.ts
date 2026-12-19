@@ -20,6 +20,11 @@ export const RESULT_ENTRY: readonly RoleName[] = ["TECH", "VERIFIER"];
 /** Signs results off. */
 export const VERIFIERS: readonly RoleName[] = ["VERIFIER"];
 
+/** Opens and hands out patient reports (SPEC.md section 7). */
+export const REPORT_READERS: readonly RoleName[] = ["DESK", "VERIFIER"];
+/** Turnaround, workload, rejections and the results export. */
+export const ANALYSTS: readonly RoleName[] = ["ADMIN", "VERIFIER"];
+
 export function hasRole(role: RoleName, allowed: readonly RoleName[]): boolean {
   return allowed.includes(role);
 }

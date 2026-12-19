@@ -47,6 +47,13 @@ const ROUTES: Record<string, () => Promise<unknown>> = {
   worklist: () => import("@/app/api/worklist/route"),
   results: () => import("@/app/api/results/route"),
   "results/[id]/verify": () => import("@/app/api/results/[id]/verify/route"),
+  "reports/[accession]": () => import("@/app/api/reports/[accession]/route"),
+  "reports/[accession]/deliver": () => import("@/app/api/reports/[accession]/deliver/route"),
+  "reports/tat": () => import("@/app/api/reports/tat/route"),
+  "export/results.csv": () => import("@/app/api/export/results.csv/route"),
+  lab: () => import("@/app/api/lab/route"),
+  "patients/[id]/export": () => import("@/app/api/patients/[id]/export/route"),
+  "patients/[id]/anonymise": () => import("@/app/api/patients/[id]/anonymise/route"),
 };
 const load = (path: string) => ROUTES[path]() as Promise<Record<string, Handler>>;
 
@@ -71,9 +78,16 @@ const MATRIX: [path: string, method: string, allowed: RoleName[]][] = [
   ["worklist", "GET", ["TECH"]],
   ["results", "POST", ["TECH", "VERIFIER"]],
   ["results/[id]/verify", "POST", ["VERIFIER"]],
+  ["reports/[accession]", "GET", ["DESK", "VERIFIER"]],
+  ["reports/[accession]/deliver", "POST", ["DESK", "VERIFIER"]],
+  ["reports/tat", "GET", ["ADMIN", "VERIFIER"]],
+  ["export/results.csv", "GET", ["ADMIN", "VERIFIER"]],
+  ["lab", "PATCH", ADMIN],
+  ["patients/[id]/export", "GET", ADMIN],
+  ["patients/[id]/anonymise", "POST", ADMIN],
 ];
 /** Public on purpose. */
-const PUBLIC = ["auth/[...nextauth]", "health"];
+const PUBLIC = ["auth/[...nextauth]", "health", "verify/[code]"];
 
 async function call(path: string, method: string, headers: Record<string, string> = {}) {
   const handler = (await load(path))[method];
@@ -82,7 +96,9 @@ async function call(path: string, method: string, headers: Record<string, string
     headers,
     body: method === "GET" ? undefined : "{}",
   });
-  return handler(request, { params: Promise.resolve({ id: "x", barcode: "x", action: "reject" }) });
+  return handler(request, {
+    params: Promise.resolve({ id: "x", barcode: "x", action: "reject", accession: "x" }),
+  });
 }
 
 beforeEach(() => {

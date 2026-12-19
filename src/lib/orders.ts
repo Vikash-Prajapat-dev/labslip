@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import { barcodeFor, nextAccession } from "./accession";
 import { HttpError } from "./api";
+import { audit } from "./audit";
 import { db } from "./db";
 import type { orderSchema } from "./schemas";
 
@@ -21,9 +22,7 @@ export async function createOrder(input: z.output<typeof orderSchema>, userId: s
     if (input.patient) {
       const { consent: _consent, ...data } = input.patient;
       patientId = (await tx.patient.create({ data })).id;
-      await tx.auditLog.create({
-        data: { actorUserId: userId, action: "patient.consent", entity: "Patient", entityId: patientId },
-      });
+      await audit(tx, { actorUserId: userId, action: "patient.consent", entity: "Patient", entityId: patientId });
     } else if (input.age) {
       // A returning patient may give a corrected age.
       await tx.patient.update({ where: { id: patientId }, data: { ...input.age, ageRecordedAt: new Date() } });
@@ -53,9 +52,7 @@ export async function createOrder(input: z.output<typeof orderSchema>, userId: s
           .map((t) => ({ orderId: order.id, testId: t.id, sampleId: sample.id })),
       });
     }
-    await tx.auditLog.create({
-      data: { actorUserId: userId, action: "order.create", entity: "Order", entityId: order.id },
-    });
+    await audit(tx, { actorUserId: userId, action: "order.create", entity: "Order", entityId: order.id });
     return { id: order.id, accessionNo };
   });
 }

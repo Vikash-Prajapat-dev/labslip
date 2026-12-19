@@ -2,7 +2,16 @@
 
 Free, open-source lab order, sample and report tracker for small hospitals and collection centres.
 
-**Status:** Phase 4 of 7 (catalogue, orders, barcode labels, result entry, flags, verification, corrections). No printed reports yet. Not ready for real patients.
+**Status:** Phase 5 of 7 (orders, barcode labels, results, verification, printed reports, statistics, audit log, backups). Not ready for real patients.
+
+## Backups
+
+Encrypted backups are written to `backups/` daily and kept 14 days. Copy them to another disk, and keep `BACKUP_PASSPHRASE` somewhere safe: without it they cannot be opened.
+
+```sh
+docker compose run --rm backup once                                                  # back up now
+docker compose run --rm --entrypoint sh backup /scripts/restore.sh <file> restored   # into a new database
+```
 
 ## Run
 

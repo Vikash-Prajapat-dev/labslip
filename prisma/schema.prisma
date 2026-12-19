@@ -202,6 +202,7 @@ model Order {
   createdBy  User        @relation("OrderCreatedBy", fields: [createdById], references: [id])
   samples    Sample[]
   orderTests OrderTest[]
+  reports    Report[]
 
   @@index([patientId])
   @@index([createdAt])
@@ -226,6 +227,7 @@ model Sample {
   collectedById String?       @map("collected_by")
   receivedAt    DateTime?     @map("received_at")
   rejectReason  RejectReason? @map("reject_reason")
+  rejectedAt    DateTime?     @map("rejected_at")
 
   order       Order       @relation(fields: [orderId], references: [id])
   collectedBy User?       @relation("SampleCollectedBy", fields: [collectedById], references: [id])
@@ -280,6 +282,22 @@ model Result {
 
   @@unique([orderTestId, version])
   @@map("result")
+}
+
+/// A report as issued: which results it showed, and the code printed in its QR. Never changed.
+model Report {
+  id          String   @id @default(cuid())
+  orderId     String   @map("order_id")
+  version     Int
+  code        String   @unique
+  resultIds   String[] @map("result_ids")
+  createdById String   @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@unique([orderId, version])
+  @@map("report")
 }
 
 model AuditLog {
