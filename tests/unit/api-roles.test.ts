@@ -13,7 +13,12 @@ vi.mock("@/lib/db", () => ({
     {},
     {
       get: (_, model: string) =>
-        new Proxy(
+        model === "$transaction"
+          ? async () => {
+              dbCalls.push("$transaction");
+              return {};
+            }
+          : new Proxy(
           {},
           {
             get: (_target, method: string) => async () => {
@@ -39,6 +44,9 @@ const ROUTES: Record<string, () => Promise<unknown>> = {
   patients: () => import("@/app/api/patients/route"),
   orders: () => import("@/app/api/orders/route"),
   "samples/[barcode]/[action]": () => import("@/app/api/samples/[barcode]/[action]/route"),
+  worklist: () => import("@/app/api/worklist/route"),
+  results: () => import("@/app/api/results/route"),
+  "results/[id]/verify": () => import("@/app/api/results/[id]/verify/route"),
 };
 const load = (path: string) => ROUTES[path]() as Promise<Record<string, Handler>>;
 
@@ -60,6 +68,9 @@ const MATRIX: [path: string, method: string, allowed: RoleName[]][] = [
   ["patients", "GET", ["DESK", "ADMIN"]],
   ["orders", "POST", ["DESK", "ADMIN"]],
   ["samples/[barcode]/[action]", "POST", ["COLLECTOR", "TECH"]],
+  ["worklist", "GET", ["TECH"]],
+  ["results", "POST", ["TECH", "VERIFIER"]],
+  ["results/[id]/verify", "POST", ["VERIFIER"]],
 ];
 /** Public on purpose. */
 const PUBLIC = ["auth/[...nextauth]", "health"];

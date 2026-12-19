@@ -78,3 +78,30 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 - Age is worked out from the age given and the date it was recorded. The desk can enter a new age for a returning patient.
 - Orders cannot be edited or cancelled yet.
 - The collection receipt shows a total only when every test has a price.
+
+## Phase 4
+
+### Flags
+- **Added: an "Abnormal" flag** for a text result that is not the expected one (for example HBsAg "Reactive"). The spec's four flags had no honest name for it.
+- A value equal to a limit counts as inside it, for both normal and critical limits.
+- Age is taken on the day the sample was collected.
+- A test with numeric limits, or with a unit and no expected text, accepts only numbers (`12.5`, `<0.01`, `>1000`), so a typo cannot be saved unflagged. Commas are refused.
+- `<` and `>` results are flagged only when the flag is certain. With no applicable range there is no flag.
+- Changing a test's ranges does not re-flag results already saved.
+
+### Delta check
+- An alert means the value moved more than **30%** since the same patient's last verified result, in the same unit, or a text result changed. One figure for every test (`DELTA_PERCENT` in `src/lib/flags.ts`). A pathologist should confirm it.
+- "Same patient" means the same patient record, so the front desk should pick returning patients rather than add them again.
+
+### Entry, verification and corrections
+- Any change to a saved result, even before verification, is a new version with a reason.
+- Entering a result takes a received test through IN_PROCESS to RESULTED in one step. A tube or order is "In process" while some of its tests have results and others do not.
+- Two people cannot overwrite each other: a save names the version it replaces.
+- A pathologist may enter and verify the same result (many labs have one).
+- "Verify all without alerts" includes High and Low results. Critical, Abnormal and large-change results are verified one at a time.
+- Once a sample has any result it cannot be rejected; correct the result instead.
+- The pathologist corrects results from the order's Results page. There is no separate request-for-correction step.
+
+### Other
+- Dates and times are shown in Indian time whatever the server's clock is set to.
+- The seed adds demo results to its own sample orders (phones starting `00000`), once.

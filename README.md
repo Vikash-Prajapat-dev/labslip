@@ -2,7 +2,7 @@
 
 Free, open-source lab order, sample and report tracker for small hospitals and collection centres.
 
-**Status:** Phase 3 of 7 (catalogue, patients, orders, sample collection, barcode labels). Not ready for real patients.
+**Status:** Phase 4 of 7 (catalogue, orders, barcode labels, result entry, flags, verification, corrections). No printed reports yet. Not ready for real patients.
 
 ## Run
 

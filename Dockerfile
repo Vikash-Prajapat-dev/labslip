@@ -19,8 +19,8 @@ COPY --from=build --chown=node:node /app/prisma ./prisma
 COPY --from=build --chown=node:node /app/messages ./messages
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/src/i18n ./src/i18n
-# The seed script uses this.
-COPY --from=build --chown=node:node /app/src/lib/accession.ts ./src/lib/accession.ts
+# The seed script uses these.
+COPY --from=build --chown=node:node /app/src/lib ./src/lib
 USER node
 EXPOSE 3004
 # Migrations run on every start; already-applied ones are skipped.

@@ -8,7 +8,7 @@ import { AutoRefresh, SampleActions, ScanBox } from "./collection-controls";
 
 const include = {
   order: { include: { patient: true } },
-  orderTests: { include: { test: true } },
+  orderTests: { include: { test: true, _count: { select: { results: true } } } },
 } as const;
 
 export default async function CollectionPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
@@ -61,6 +61,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: P
         barcode={sample.barcode}
         status={sample.status}
         canRecollect={sample.status === "REJECTED" && sample.orderTests.length > 0}
+        hasResults={sample.orderTests.some((ot) => ot._count.results > 0)}
       />
     </li>
   );

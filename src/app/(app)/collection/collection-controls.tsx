@@ -46,10 +46,13 @@ export function SampleActions({
   barcode,
   status,
   canRecollect,
+  hasResults,
 }: {
   barcode: string;
   status: StatusName;
   canRecollect: boolean;
+  /** Once results exist the sample can no longer be rejected. */
+  hasResults: boolean;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -77,7 +80,7 @@ export function SampleActions({
           {t("collection.receive")}
         </Button>
       )}
-      {canMove(status, "REJECTED") && (
+      {canMove(status, "REJECTED") && !hasResults && (
         <>
           <Select
             value={reason}

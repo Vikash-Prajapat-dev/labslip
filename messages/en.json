@@ -1,8 +1,42 @@
 {
+  "flags": {
+    "NORMAL": "Normal",
+    "LOW": "Low",
+    "HIGH": "High",
+    "CRITICAL": "Critical",
+    "ABNORMAL": "Abnormal",
+    "none": "No flag"
+  },
+  "results": {
+    "value": "Result",
+    "comment": "Comment (optional)",
+    "reason": "Why is it being corrected?",
+    "save": "Save",
+    "correct": "Correct",
+    "cancel": "Cancel",
+    "verify": "Verify",
+    "verifyClear": "Verify all without alerts ({count})",
+    "previous": "Previous: {value} on {date}",
+    "deltaAlert": "Large change",
+    "range": "Range: {range}",
+    "noRange": "No reference range",
+    "enteredBy": "Entered by {name}, {date}",
+    "verifiedBy": "Verified by {name}, {date}",
+    "correctedBecause": "Corrected: {reason}",
+    "history": "Earlier versions",
+    "version": "Version {version}",
+    "worklistHelp": "Type a result and press Enter to save it.",
+    "nothing": "Nothing is waiting in this department.",
+    "nothingToVerify": "Nothing is waiting to be verified.",
+    "search": "Scan a barcode or type an accession number",
+    "find": "Find",
+    "notFound": "No order matches {code}.",
+    "recent": "Latest orders with results"
+  },
   "home": {
     "title": "LabSlip",
     "tagline": "Right sample. Right patient. Right report.",
-    "status": "Phase 3: patients, orders, sample collection and barcode labels are ready.",
+    "status": "Phase 4: result entry, flags, verification and corrections are ready.",
     "login": "Log in"
   },
   "login": {
@@ -19,7 +53,10 @@
     "users": "Users",
     "logout": "Log out",
     "orders": "Orders",
-    "collection": "Collection"
+    "collection": "Collection",
+    "worklist": "Worklist",
+    "verify": "Verify",
+    "results": "Results"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -30,7 +67,7 @@
   },
   "dashboard": {
     "welcome": "Welcome, {name}",
-    "note": "Result entry and verification arrive in the next phase."
+    "note": "Printed reports arrive in the next phase."
   },
   "common": {
     "save": "Save",

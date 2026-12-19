@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { logout } from "@/app/actions";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Button } from "@/components/ui/button";
-import { FRONT_DESK, hasRole, SAMPLE_HANDLERS } from "@/lib/roles";
+import { BENCH, FRONT_DESK, hasRole, RESULT_ENTRY, SAMPLE_HANDLERS, VERIFIERS } from "@/lib/roles";
 import { requirePageUser } from "@/lib/session";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +19,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <nav className="flex flex-wrap gap-4 font-medium">
             {hasRole(user.role, FRONT_DESK) && <Link href="/orders">{t("nav.orders")}</Link>}
             {hasRole(user.role, SAMPLE_HANDLERS) && <Link href="/collection">{t("nav.collection")}</Link>}
+            {hasRole(user.role, BENCH) && <Link href="/worklist">{t("nav.worklist")}</Link>}
+            {hasRole(user.role, VERIFIERS) && <Link href="/verify">{t("nav.verify")}</Link>}
+            {hasRole(user.role, RESULT_ENTRY) && <Link href="/results">{t("nav.results")}</Link>}
             <Link href="/catalogue">{t("nav.catalogue")}</Link>
             <Link href="/catalogue/panels">{t("nav.panels")}</Link>
             {user.role === "ADMIN" && <Link href="/admin/users">{t("nav.users")}</Link>}

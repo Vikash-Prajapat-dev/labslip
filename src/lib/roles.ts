@@ -13,6 +13,13 @@ export const SAMPLE_HANDLERS: readonly RoleName[] = ["COLLECTOR", "TECH"];
 /** May print tube labels, including the new one after a recollection. */
 export const LABEL_PRINTERS: readonly RoleName[] = ["DESK", "ADMIN", "COLLECTOR", "TECH"];
 
+/** Works the department worklists. */
+export const BENCH: readonly RoleName[] = ["TECH"];
+/** Enters and corrects results (SPEC.md section 7). */
+export const RESULT_ENTRY: readonly RoleName[] = ["TECH", "VERIFIER"];
+/** Signs results off. */
+export const VERIFIERS: readonly RoleName[] = ["VERIFIER"];
+
 export function hasRole(role: RoleName, allowed: readonly RoleName[]): boolean {
   return allowed.includes(role);
 }

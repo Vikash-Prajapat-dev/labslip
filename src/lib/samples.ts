@@ -34,6 +34,10 @@ export async function moveSample(barcode: string, action: SampleAction, userId: 
     const refuse = () =>
       new HttpError(409, "not_allowed", `A ${sample.status.toLowerCase()} sample cannot be marked ${action}`);
     if (!canMove(sample.status, target)) throw refuse();
+    // A rejected tube's tests move to a new tube, so no result may hang on to them.
+    if (action === "reject" && (await tx.result.count({ where: { orderTest: { sampleId: sample.id } } })) > 0) {
+      throw new HttpError(409, "not_allowed", "Results have been entered for this sample. Correct them instead.");
+    }
 
     let next = sample.barcode;
     if (action === "recollect") {

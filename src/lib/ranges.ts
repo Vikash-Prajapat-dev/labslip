@@ -53,13 +53,14 @@ export function formatUpperAge(ageMaxDays: number): string {
   return ageMaxDays >= MAX_AGE_DAYS ? "" : formatAge(ageMaxDays + 1);
 }
 
-/** Age today, in days, from the age given when it was recorded. */
+/** Age on a given day (today by default), in days, from the age given when it was recorded. */
 export function ageInDays(
   patient: { ageYears: number; ageMonths: number | null; ageRecordedAt: Date },
   now = new Date(),
 ): number {
-  const elapsed = Math.max(0, Math.floor((now.getTime() - patient.ageRecordedAt.getTime()) / 86_400_000));
-  return patient.ageYears * DAYS_PER_YEAR + (patient.ageMonths ?? 0) * DAYS_PER_MONTH + elapsed;
+  // Negative when the age was recorded after `now`. Under a day either way counts as none.
+  const elapsed = Math.trunc((now.getTime() - patient.ageRecordedAt.getTime()) / 86_400_000);
+  return Math.max(0, patient.ageYears * DAYS_PER_YEAR + (patient.ageMonths ?? 0) * DAYS_PER_MONTH + elapsed);
 }
 
 /** Short form for labels and lists: "34y", or "7m" for a baby. */

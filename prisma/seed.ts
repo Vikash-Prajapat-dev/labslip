@@ -3,6 +3,9 @@ import { randomBytes } from "node:crypto";
 import { PrismaClient, type RejectReason, type Role, type Status } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { barcodeFor, nextAccession } from "../src/lib/accession";
+import { evaluate, selectRange } from "../src/lib/flags";
+import { ageInDays } from "../src/lib/ranges";
+import { orderStatus } from "../src/lib/workflow";
 import { PANELS, TESTS } from "./seed-data/catalogue";
 
 const db = new PrismaClient();
@@ -69,7 +72,85 @@ async function seedCatalogue() {
   }
 }
 
-// Orders stop before result entry: results are added once flagging exists (Phase 4).
+/**
+ * Demo results for the sample orders that are in process: a third verified, a third waiting to be
+ * verified, a third half typed. Only for the invented patients, and only once.
+ */
+async function seedResults() {
+  if ((await db.result.count()) > 0) return;
+
+  const tech = await db.user.findUniqueOrThrow({ where: { phone: "9000000004" } });
+  const pathologist = await db.user.findUniqueOrThrow({ where: { phone: "9000000005" } });
+  const orders = await db.order.findMany({
+    where: { patient: { phone: { startsWith: "00000" } }, orderTests: { some: { status: "IN_PROCESS" } } },
+    orderBy: { createdAt: "asc" },
+    include: {
+      patient: true,
+      orderTests: { orderBy: { testId: "asc" }, include: { test: { include: { ranges: true } } } },
+    },
+  });
+  const num = (value: unknown) => (value === null ? null : Number(value));
+
+  for (const [i, order] of orders.entries()) {
+    const stage = i % 3;
+    const waiting = order.orderTests.filter((t) => t.status === "IN_PROCESS");
+    const entered = stage === 2 ? waiting.slice(0, Math.ceil(waiting.length / 2)) : waiting;
+    const at = (minutes: number) => new Date(order.createdAt.getTime() + minutes * 60 * 1000);
+
+    await db.$transaction(async (tx) => {
+      for (const [n, orderTest] of entered.entries()) {
+        const { test } = orderTest;
+        const ranges = test.ranges.map((r) => ({
+          ...r,
+          low: num(r.low),
+          high: num(r.high),
+          criticalLow: num(r.criticalLow),
+          criticalHigh: num(r.criticalHigh),
+        }));
+        const age = ageInDays(order.patient, order.createdAt);
+        const range = selectRange(ranges, order.patient.sex, age);
+        if (!range) continue;
+
+        const low = range.low ?? (range.high ?? 0) * 0.5;
+        const high = range.high ?? (range.low ?? 0) * 1.5;
+        let value = (low + high) / 2;
+        // A few abnormal ones, and one critical, so the flags have something to show.
+        if ((i + n) % 5 === 1) value = high * 1.1;
+        if (i === 1 && range.criticalHigh !== null) value = range.criticalHigh * 1.1;
+        const typed = range.text ?? value.toFixed(test.decimals);
+
+        const outcome = evaluate({ unit: test.unit, ranges }, order.patient.sex, age, typed);
+        if ("error" in outcome) throw new Error(`${test.code}: ${outcome.error}`);
+        await tx.result.create({
+          data: {
+            ...outcome,
+            orderTestId: orderTest.id,
+            version: 1,
+            enteredById: tech.id,
+            enteredAt: at(60),
+            ...(stage === 0 && { verifiedById: pathologist.id, verifiedAt: at(90) }),
+          },
+        });
+        orderTest.status = stage === 0 ? "VERIFIED" : "RESULTED";
+        await tx.orderTest.update({ where: { id: orderTest.id }, data: { status: orderTest.status } });
+      }
+
+      for (const sampleId of new Set(order.orderTests.map((t) => t.sampleId))) {
+        const inTube = order.orderTests.filter((t) => t.sampleId === sampleId);
+        await tx.sample.update({
+          where: { id: sampleId },
+          data: { status: orderStatus(inTube.map((t) => t.status)) },
+        });
+      }
+      await tx.order.update({
+        where: { id: order.id },
+        data: { status: orderStatus(order.orderTests.map((t) => t.status)) },
+      });
+    });
+  }
+}
+
+// Orders are made as far as "in process"; seedResults takes them further.
 async function seedOrders() {
   if ((await db.order.count()) > 0) return;
 
@@ -138,7 +219,10 @@ async function main() {
   await seedLab();
   await seedUsers();
   await seedCatalogue();
-  if (process.env.SEED_SAMPLE_DATA !== "false") await seedOrders();
+  if (process.env.SEED_SAMPLE_DATA !== "false") {
+    await seedOrders();
+    await seedResults();
+  }
 
   const [users, tests, ranges, panels, orders] = await Promise.all([
     db.user.count(),

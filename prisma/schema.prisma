@@ -75,6 +75,8 @@ enum Flag {
   LOW
   HIGH
   CRITICAL
+  /// A text result that is not the expected one, e.g. "Reactive".
+  ABNORMAL
 }
 
 model Lab {

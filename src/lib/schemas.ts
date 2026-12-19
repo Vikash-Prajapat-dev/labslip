@@ -161,5 +161,22 @@ export const orderSchema = z
   .refine((v) => Boolean(v.patientId) !== Boolean(v.patient), "Pick one patient, or enter a new one")
   .refine((v) => v.testIds.length + v.panelIds.length > 0, "Pick at least one test or panel");
 
+export const resultSchema = z
+  .object({
+    orderTestId: z.string().min(1),
+    value: z.string().trim().min(1, "Type a result").max(200),
+    comment: z
+      .string()
+      .trim()
+      .max(500)
+      .nullable()
+      .default(null)
+      .transform((v) => v || null),
+    /** The version on screen, 0 if none, so two people cannot overwrite each other unseen. */
+    previousVersion: z.number().int().min(0),
+    reason: z.string().trim().max(300).default(""),
+  })
+  .refine((v) => v.previousVersion === 0 || v.reason.length >= 3, "Say why the result is being corrected");
+
 export const REJECT_REASONS = ["HAEMOLYSED", "INSUFFICIENT", "WRONG_TUBE", "UNLABELLED", "CLOTTED"] as const;
 export const rejectSchema = z.object({ reason: z.enum(REJECT_REASONS, "Choose a reason") });

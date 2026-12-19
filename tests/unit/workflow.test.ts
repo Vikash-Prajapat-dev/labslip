@@ -34,6 +34,12 @@ describe("order status", () => {
     expect(orderStatus(["VERIFIED", "VERIFIED"])).toBe("VERIFIED");
   });
 
+  it("is in process once some received tests have results and others do not", () => {
+    expect(orderStatus(["RESULTED", "RECEIVED"])).toBe("IN_PROCESS");
+    expect(orderStatus(["VERIFIED", "IN_PROCESS"])).toBe("IN_PROCESS");
+    expect(orderStatus(["RESULTED", "VERIFIED"])).toBe("RESULTED");
+  });
+
   it("shows a rejection until the sample is collected again", () => {
     expect(orderStatus(["VERIFIED", "REJECTED"])).toBe("REJECTED");
   });

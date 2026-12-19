@@ -32,5 +32,9 @@ export function canMove(from: StatusName, to: StatusName): boolean {
 /** An order is as far along as its slowest test; a rejection needs attention first. */
 export function orderStatus(tests: StatusName[]): StatusName {
   if (tests.includes("REJECTED")) return "REJECTED";
-  return STATUSES[Math.min(...tests.map((status) => STATUSES.indexOf(status)))];
+  const places = tests.map((status) => STATUSES.indexOf(status));
+  const slowest = STATUSES[Math.min(...places)];
+  // Part of the tube is done: the lab is working on it.
+  const started = places.some((place) => place > STATUSES.indexOf("RECEIVED"));
+  return slowest === "RECEIVED" && started ? "IN_PROCESS" : slowest;
 }
