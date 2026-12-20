@@ -24,7 +24,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default async function LandingPage() {
   const t = await getTranslations("landing");
-  const repo = process.env.REPO_URL || "https://github.com/OWNER/labslip";
+  const repo = process.env.REPO_URL || "https://github.com/Vikash-Prajapat-dev/labslip";
   const demoUrl = process.env.DEMO_URL || "/login";
   const barcode = toSVG({ bcid: "code128", text: "261213004201", height: 9, paddingwidth: 0 }).replace(
     "<svg ",

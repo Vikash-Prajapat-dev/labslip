@@ -20,7 +20,7 @@ For the person who sets up and looks after LabSlip in a lab.
 1. Get the files:
 
    ```sh
-   git clone https://github.com/OWNER/labslip.git labslip
+   git clone https://github.com/Vikash-Prajapat-dev/labslip.git labslip
    cd labslip
    cp .env.example .env
    ```

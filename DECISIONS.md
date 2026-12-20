@@ -139,7 +139,7 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 
 ### Landing page
 - `/` is the landing page on every install; staff use "Log in" (or open `/login`).
-- The repository address comes from `REPO_URL`. Until it is set, the links show `OWNER/labslip`.
+- The repository address comes from `REPO_URL`, and defaults to the public GitHub repository.
 - "Contact placeholder" is "open an issue on GitHub". No email address.
 - The install steps link to `ADMIN_GUIDE.md`, which Phase 7 writes.
 - Inter and Noto Sans Devanagari are bundled, so no font is fetched from the internet.

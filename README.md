@@ -4,7 +4,7 @@
 
 Free, open-source lab order, sample and report tracker for small hospitals and collection centres. It runs on one PC in the lab, works without internet, and speaks English and Hindi.
 
-![CI](https://github.com/OWNER/labslip/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Vikash-Prajapat-dev/labslip/actions/workflows/ci.yml/badge.svg)
 
 **Status:** feature complete and tested by its automated tests. Not yet tried in a real lab, and there is [one open issue](DECISIONS.md#known-issue-open).
 
