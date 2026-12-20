@@ -2,6 +2,8 @@
 
 **Right sample. Right patient. Right report.**
 
+**[Try the live demo](https://labslip.vercel.app)** (invented data only; do not enter real patient details)
+
 Free, open-source lab order, sample and report tracker for small hospitals and collection centres. It runs on one PC in the lab, works without internet, and speaks English and Hindi.
 
 ![CI](https://github.com/Vikash-Prajapat-dev/labslip/actions/workflows/ci.yml/badge.svg)
