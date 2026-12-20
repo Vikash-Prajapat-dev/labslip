@@ -164,3 +164,9 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 - A real lab seeds with `SEED_SAMPLE_DATA=false` and renames the five starting users; there is no separate first-admin wizard.
 - Only an admin changes passwords. If none can log in, `prisma/reset-password.ts` is run on the server.
 - Restore goes into a new database, then the two are swapped in one statement, so a failed restore changes nothing.
+
+## Known issue (open)
+
+- Now and then (about 3 in 100 page loads in the Docker build on a busy PC) the browser logs React error #418: the page it built did not match the one the server sent, so React draws it again. The page still shows. A click or typing in that first instant can be lost.
+- Seen on several screens. Not reproduced with the development server, so the element is not yet known, nor whether the service worker plays a part.
+- CI retries a failed browser test twice. Look at this again before relying on LabSlip in a lab.

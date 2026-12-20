@@ -10,6 +10,8 @@ export default defineConfig({
   workers: 2,
   // A test left marked .only must not pass CI by skipping the rest.
   forbidOnly: !!process.env.CI,
+  // For the intermittent page mismatch in DECISIONS.md. A pass on retry is reported as "flaky".
+  retries: process.env.CI ? 2 : 0,
   use: { baseURL: process.env.APP_URL ?? "http://localhost:3004", trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

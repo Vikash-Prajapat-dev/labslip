@@ -6,7 +6,7 @@ Free, open-source lab order, sample and report tracker for small hospitals and c
 
 ![CI](https://github.com/OWNER/labslip/actions/workflows/ci.yml/badge.svg)
 
-**Status:** feature complete and tested by its automated tests. Not yet tried in a real lab.
+**Status:** feature complete and tested by its automated tests. Not yet tried in a real lab, and there is [one open issue](DECISIONS.md#known-issue-open).
 
 ## What it does
 
