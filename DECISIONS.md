@@ -157,3 +157,10 @@ Choices made where SPEC.md was silent or unclear. Newest phase last.
 ### PWA
 - Installable only over https or on the lab PC itself (`localhost`): browsers do not allow it on a plain `http://` LAN address.
 - Nothing is stored offline except a "server cannot be reached" page.
+
+## Phase 7
+
+- CI (`.github/workflows/ci.yml`) has two jobs: type check, unit and browser tests; and a clean Docker install with a backup and restore.
+- A real lab seeds with `SEED_SAMPLE_DATA=false` and renames the five starting users; there is no separate first-admin wizard.
+- Only an admin changes passwords. If none can log in, `prisma/reset-password.ts` is run on the server.
+- Restore goes into a new database, then the two are swapped in one statement, so a failed restore changes nothing.
