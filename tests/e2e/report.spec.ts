@@ -41,6 +41,10 @@ test("print only when verified, check by code, correct, and see the corrected re
   await page.getByLabel("Result: Haemoglobin").fill("10");
   await page.getByLabel("Result: Haemoglobin").press("Enter");
   await expect(page.getByText("10 g/dL")).toBeVisible();
+  // Printing the screen with the browser's own menu gives a blank page, not an unverified result.
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText("10 g/dL")).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
 
   // Not verified yet: nothing to print.
   await logIn(page, "9000000002");

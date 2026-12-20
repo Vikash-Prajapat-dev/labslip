@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Type check, unit and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: labslip
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: labslip
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U labslip" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Throwaway values for this run only; nothing here protects real data.
+      DATABASE_URL: postgresql://labslip:ci-only@localhost:5432/labslip
+      AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only
+      SEED_PASSWORD: ci-only-password
+      APP_URL: http://localhost:3004
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:deploy
+      - run: npm run db:seed
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Start the app
+        run: |
+          npm start > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3004/api/health && exit 0; sleep 2; done
+          cat app.log
+          exit 1
+      - run: npm run test:e2e
+      - name: Keep the logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            test-results/
+            app.log
+          retention-days: 7
+
+  install:
+    name: Clean Docker install, as a lab would do it
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write .env
+        run: |
+          cp .env.example .env
+          sed -i "s/change-me/$(openssl rand -hex 24)/g; s/^AUTH_SECRET=.*/AUTH_SECRET=$(openssl rand -hex 32)/" .env
+          sed -i "s/^SEED_SAMPLE_DATA=.*/SEED_SAMPLE_DATA=false/" .env
+      - run: docker compose up -d --build --wait --wait-timeout 300 db app
+      - run: docker compose exec -T app npx prisma db seed
+      - run: curl -sf http://localhost:3004/api/health
+      - name: Back up and restore
+        run: |
+          docker compose run --rm backup once
+          file=$(sudo ls backups | grep dump.enc | tail -1)
+          docker compose run --rm --no-deps --entrypoint sh backup /scripts/restore.sh "$file" restored
+      - if: failure()
+        run: docker compose logs

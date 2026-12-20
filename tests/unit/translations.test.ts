@@ -37,6 +37,7 @@ describe("server messages", () => {
     [
       ...source.matchAll(/(?:HttpError\(\s*\d+,\s*"\w+",|apiError\(\s*\d+,\s*"\w+",)\s*"([^"]+)"/g),
       ...source.matchAll(/(?:\.(?:min|max)\([\d_]+,|\.regex\(\/.*\/,|\.refine\(.*,)\s*"([^"]+)"\)/g),
+      ...source.matchAll(/z\.(?:literal|enum)\(\w+,\s*"([^"]+)"\)/g),
     ].map((match) => match[1]),
   );
 
