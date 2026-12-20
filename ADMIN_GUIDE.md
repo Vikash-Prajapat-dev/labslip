@@ -109,14 +109,27 @@ docker compose run --rm backup once
 
 This brings a backup back as the live database. The current one is kept under the name `labslip_old`. To move to a new PC, install as above, then copy the backup file into `backups` and use the same passphrase.
 
-```sh
-docker compose stop app backup
-docker compose run --rm --no-deps --entrypoint sh backup /scripts/restore.sh <backup file name> restored
-docker compose exec db psql -U labslip -d postgres -c "ALTER DATABASE labslip RENAME TO labslip_old" -c "ALTER DATABASE restored RENAME TO labslip"
-docker compose up -d
-```
+Run these one at a time.
+
+1. Stop LabSlip and read the backup into a new database:
+
+   ```sh
+   docker compose stop app backup
+   docker compose run --rm --no-deps --entrypoint sh backup restore.sh <backup file name> restored
+   ```
+
+   Go on **only** if it ends with `Restored ... into database restored`. If not, run `docker compose up -d` to carry on as before, and check the file name and passphrase.
+
+2. Swap the databases and start again. Both renames happen, or neither:
+
+   ```sh
+   docker compose exec db psql -U labslip -d postgres -c "ALTER DATABASE labslip RENAME TO labslip_old; ALTER DATABASE restored RENAME TO labslip;"
+   docker compose up -d
+   ```
 
 Log in and check the latest orders. Practise this once before you need it.
+
+If `labslip_old` is left over from an earlier restore, the swap is refused. Once you are sure you no longer need it: `docker compose exec db psql -U labslip -d postgres -c "DROP DATABASE labslip_old"`
 
 ## Patient privacy
 
